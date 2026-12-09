@@ -1,0 +1,27 @@
+name: Attach APK to release
+
+on:
+  push:
+    paths:
+      - .github/workflows/release-apk.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    env:
+      APK: YouTube-0.6.27-yt1.apk
+      SHA256: 48d0094c00680fc621200ee3087fa09ff3c495255da34ee4768d4119aa9e20d4
+      APK_URL: https://temp.sh/wIUoI/YouTube-0.6.27-yt1.apk
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Download and verify the APK
+        run: |
+          curl -sSL --retry 3 -o "$APK" "$APK_URL"
+          ls -l "$APK"
+          echo "$SHA256  $APK" | sha256sum -c -
+      - name: Upload to the release
+        run: gh release upload v0.6.27-yt1 "$APK" --repo "$GITHUB_REPOSITORY" --clobber
