@@ -13,9 +13,9 @@ jobs:
   upload:
     runs-on: ubuntu-latest
     env:
-      APK: YouTube-0.6.27-yt1.apk
-      SHA256: 48d0094c00680fc621200ee3087fa09ff3c495255da34ee4768d4119aa9e20d4
-      APK_URL: https://temp.sh/wIUoI/YouTube-0.6.27-yt1.apk
+      APK: YouTube-0.6.33-yt6.apk
+      SHA256: ae4dfd61e15b96f91eb6f6340c73bf4af94f01eb84199d8ee2b1c1c2252d0691
+      APK_URL: https://temp.sh/EMoTy/YouTube-0.6.33-yt6.apk
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Download and verify the APK
@@ -24,4 +24,4 @@ jobs:
           ls -l "$APK"
           echo "$SHA256  $APK" | sha256sum -c -
       - name: Upload to the release
-        run: gh release upload v0.6.27-yt1 "$APK" --repo "$GITHUB_REPOSITORY" --clobber
+        run: gh release upload v0.6.33-yt6 "$APK" --repo "$GITHUB_REPOSITORY" --clobber
